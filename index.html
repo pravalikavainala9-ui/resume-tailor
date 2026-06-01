@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Resume Tailor – AI Powered</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f5f5f3;color:#1a1a1a;min-height:100vh}
+.topbar{background:#fff;border-bottom:1px solid #e5e5e5;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.logo{font-size:16px;font-weight:600;color:#1a1a1a;display:flex;align-items:center;gap:8px}
+.logo i{color:#1F4E79}
+.badge{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+.badge-blue{background:#e8f0fe;color:#1a6ef5}
+.badge-green{background:#e6f4ea;color:#1e7e34}
+.badge-amber{background:#fff8e1;color:#b36a00}
+.container{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.tabs{display:flex;gap:4px;margin-bottom:1.5rem;background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:4px}
+.tab{flex:1;padding:8px 10px;border:none;background:none;cursor:pointer;font-size:13px;color:#666;border-radius:7px;font-family:inherit;font-weight:500;transition:all 0.15s}
+.tab.active{background:#1F4E79;color:#fff}
+.tab:hover:not(.active){background:#f0f0f0;color:#1a1a1a}
+.panel{display:none}.panel.active{display:block}
+.card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:16px}
+.card-title{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card-sub{font-size:13px;color:#666;margin-bottom:14px}
+label{font-size:12px;font-weight:500;color:#555;display:block;margin-bottom:5px;margin-top:14px;text-transform:uppercase;letter-spacing:0.04em}
+label:first-of-type{margin-top:0}
+input[type=text],textarea,input[type=password]{width:100%;border:1px solid #e0e0e0;border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;color:#1a1a1a;background:#fff;transition:border-color 0.15s;line-height:1.5}
+input[type=text]:focus,textarea:focus,input[type=password]:focus{outline:none;border-color:#1F4E79;box-shadow:0 0 0 3px rgba(31,78,121,0.08)}
+textarea{resize:vertical}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;border:none;transition:all 0.15s}
+.btn-primary{background:#1F4E79;color:#fff}.btn-primary:hover{background:#163a5c}.btn-primary:disabled{opacity:0.45;cursor:not-allowed}
+.btn-secondary{background:#fff;color:#1a1a1a;border:1px solid #e0e0e0}.btn-secondary:hover{background:#f5f5f5}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.history-item{padding:12px 14px;border:1px solid #e5e5e5;border-radius:9px;margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#fff;transition:background 0.1s}
+.history-item:hover{background:#f0f4f9}
+.history-title{font-size:13px;font-weight:500;color:#1a1a1a}
+.history-date{font-size:12px;color:#888;margin-top:2px}
+.empty{text-align:center;padding:3rem;color:#999;font-size:14px}
+.empty i{font-size:36px;display:block;margin-bottom:10px;color:#ccc}
+.tip-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f0f0f0}
+.tip-item:last-child{border-bottom:none}
+.tip-num{width:26px;height:26px;border-radius:50%;background:#D6E4F0;color:#1F4E79;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.tip-text p{font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:2px}
+.tip-text span{font-size:12px;color:#666;line-height:1.5}
+.divider{height:1px;background:#f0f0f0;margin:14px 0}
+.checklist-item{display:flex;gap:8px;align-items:center;font-size:13px;color:#1a1a1a;padding:5px 0}
+.checklist-item i{color:#1e7e34;font-size:15px}
+.api-section{background:#f0f4f9;border:1px solid #ccd9e8;border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.api-section p{font-size:13px;color:#1F4E79}
+.api-section a{color:#1a6ef5}
+.saved-ok{display:none;font-size:12px;color:#1e7e34;font-weight:500;margin-top:8px}
+
+/* ── RESUME PREVIEW STYLES ── */
+#resume-preview-wrap{display:none;margin-top:1.5rem}
+.preview-actions{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
+.score-badge{font-size:14px;font-weight:600;padding:5px 14px;border-radius:20px}
+
+/* The actual resume card */
+#resume-card{background:#fff;border:1px solid #ddd;border-radius:4px;padding:0;font-family:'Arial',sans-serif;font-size:11pt;color:#000;line-height:1.45;max-width:800px}
+
+/* Header two-col */
+.rv-header{display:grid;grid-template-columns:1fr 220px}
+.rv-header-left{padding:22px 20px 18px 22px}
+.rv-name{font-size:22pt;font-weight:700;color:#1F4E79;line-height:1.1;margin-bottom:4px}
+.rv-role{font-size:11pt;font-weight:600;color:#444;letter-spacing:0.02em}
+.rv-header-right{background:#D6E4F0;padding:16px 14px 16px 16px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.rv-contact-item{font-size:9pt;color:#1a1a1a;display:flex;align-items:flex-start;gap:5px;line-height:1.3}
+
+.rv-body{padding:6px 22px 20px 22px}
+
+/* Section heading */
+.rv-section-title{font-size:9.5pt;font-weight:700;color:#1F4E79;letter-spacing:0.08em;text-transform:uppercase;margin-top:14px;margin-bottom:4px;padding-bottom:3px;border-bottom:1.5px solid #1F4E79}
+
+/* Summary */
+.rv-summary{font-size:9.5pt;color:#111;line-height:1.55;margin-bottom:2px}
+
+/* Skills table */
+.rv-skills-table{width:100%;border-collapse:collapse;margin-top:4px}
+.rv-skills-table td{font-size:9pt;padding:2px 0;vertical-align:top}
+.rv-skills-label{font-weight:700;color:#1F4E79;width:140px;padding-right:10px;white-space:nowrap}
+.rv-skills-val{color:#111}
+
+/* Job block */
+.rv-job-header{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;margin-bottom:1px}
+.rv-job-title{font-size:10.5pt;font-weight:700;color:#1F4E79}
+.rv-job-dates{font-size:9pt;color:#555;font-style:italic}
+.rv-job-company{font-size:9pt;color:#555;font-style:italic;margin-bottom:4px}
+.rv-bullets{margin:0;padding-left:16px;list-style:disc}
+.rv-bullets li{font-size:9pt;color:#111;margin-bottom:2px;line-height:1.45}
+.rv-sub-section{font-size:9.5pt;font-weight:700;color:#1F4E79;margin-top:8px;margin-bottom:3px}
+
+/* Education / Cert */
+.rv-edu-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.rv-edu-deg{font-size:9.5pt;font-weight:700;color:#111}
+.rv-edu-year{font-size:9pt;color:#555;font-style:italic}
+.rv-edu-inst{font-size:9pt;color:#555}
+
+/* Achievements */
+.rv-ach-bullets{margin:0;padding-left:16px;list-style:disc;margin-top:4px}
+.rv-ach-bullets li{font-size:9pt;color:#111;margin-bottom:3px;line-height:1.45}
+
+@media print{
+  body{background:#fff}
+  .topbar,.container > .tabs,.card:not(#resume-card-wrap){display:none!important}
+  #resume-preview-wrap{display:block!important;margin:0}
+  .preview-actions{display:none!important}
+  #resume-card{border:none;box-shadow:none;max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo"><i class="ti ti-wand"></i> Resume Tailor</div>
+  <span class="badge badge-blue">Powered by Claude AI</span>
+</div>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('generate',this)"><i class="ti ti-wand" style="font-size:13px;margin-right:4px"></i>Generate</button>
+    <button class="tab" onclick="switchTab('base',this)"><i class="ti ti-file-text" style="font-size:13px;margin-right:4px"></i>My Resume</button>
+    <button class="tab" onclick="switchTab('settings',this)"><i class="ti ti-key" style="font-size:13px;margin-right:4px"></i>API Key</button>
+    <button class="tab" onclick="switchTab('history',this)"><i class="ti ti-history" style="font-size:13px;margin-right:4px"></i>History</button>
+    <button class="tab" onclick="switchTab('guide',this)"><i class="ti ti-bulb" style="font-size:13px;margin-right:4px"></i>Tips</button>
+  </div>
+
+  <!-- GENERATE -->
+  <div id="tab-generate" class="panel active">
+    <div class="card">
+      <p class="card-title"><i class="ti ti-briefcase"></i> Job Details</p>
+      <label>Company name</label>
+      <input type="text" id="company" placeholder="e.g. EY, Deloitte, TCS, Infosys..."/>
+      <label>Job title</label>
+      <input type="text" id="jobtitle" placeholder="e.g. SAP BASIS Senior Consultant"/>
+      <label>Full job description</label>
+      <textarea id="jd" rows="8" placeholder="Paste the complete job description here..."></textarea>
+    </div>
+    <div class="card">
+      <p class="card-title"><i class="ti ti-pencil"></i> Updates for this application</p>
+      <p class="card-sub">Anything new to add for this specific role? Leave blank to use your saved resume.</p>
+      <textarea id="updates" rows="4" placeholder="e.g. I completed Azure Fundamentals last month. Add SAP BTP keyword..."></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="genBtn" onclick="generate()"><i class="ti ti-wand"></i> Generate Tailored Resume</button>
+      <button class="btn btn-secondary" onclick="switchTabByName('base')">Edit Base Resume</button>
+    </div>
+    <div id="resume-preview-wrap">
+      <div class="preview-actions">
+        <span id="score-display" class="score-badge badge-green"></span>
+        <button class="btn btn-primary" onclick="downloadHTML()"><i class="ti ti-download"></i> Download HTML</button>
+        <button class="btn btn-secondary" onclick="window.print()"><i class="ti ti-printer"></i> Print / Save PDF</button>
+        <button class="btn btn-secondary" onclick="copyPlainText()"><i class="ti ti-copy"></i> Copy Plain Text</button>
+      </div>
+      <div id="resume-card"></div>
+      <p style="font-size:12px;color:#888;margin-top:10px;text-align:center"><i class="ti ti-info-circle" style="margin-right:4px"></i>Use Print → Save as PDF for a perfect PDF version</p>
+    </div>
+  </div>
+
+  <!-- BASE RESUME -->
+  <div id="tab-base" class="panel">
+    <div class="card">
+      <p class="card-title"><i class="ti ti-user"></i> Your Master Resume</p>
+      <p class="card-sub">Save your complete experience here once. Used for every job application automatically.</p>
+      <label>Full name</label>
+      <input type="text" id="name" placeholder="e.g. Pravalika Vainala"/>
+      <label>Phone</label>
+      <input type="text" id="phone" placeholder="+91 7093550463"/>
+      <label>Email</label>
+      <input type="text" id="email" placeholder="pravalika.vainala9@gmail.com"/>
+      <label>Location</label>
+      <input type="text" id="location" placeholder="Hyderabad, India – 500052"/>
+      <label>LinkedIn URL</label>
+      <input type="text" id="linkedin" placeholder="linkedin.com/in/pravalikavainala"/>
+      <label>Professional summary</label>
+      <textarea id="summary" rows="4" placeholder="SAP BASIS Consultant with X years of experience..."></textarea>
+      <label>Work experience (all roles)</label>
+      <textarea id="experience" rows="10" placeholder="Role | Company | Dates&#10;- Responsibility 1&#10;- Achievement with numbers..."></textarea>
+      <label>Technical skills</label>
+      <textarea id="skills" rows="5" placeholder="SAP Modules: ECC, S/4HANA, BW...&#10;Tools: HANA Studio, SUM, SWPM..."></textarea>
+      <label>Education</label>
+      <textarea id="education" rows="2" placeholder="B.E. Civil Engineering | Guru Nanak Institutions | 2018"></textarea>
+      <label>Achievements & awards</label>
+      <textarea id="awards" rows="3" placeholder="Bravo Award Sept 2024..."></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="saveResume()"><i class="ti ti-device-floppy"></i> Save Resume</button>
+        <button class="btn btn-secondary" onclick="loadDefault()">Load My Resume</button>
+        <button class="btn btn-secondary" onclick="clearResume()">Clear</button>
+      </div>
+      <div class="saved-ok" id="saved-ok"><i class="ti ti-check"></i> Saved successfully!</div>
+    </div>
+  </div>
+
+  <!-- API KEY -->
+  <div id="tab-settings" class="panel">
+    <div class="api-section">
+      <p><strong>Why do I need an API key?</strong> This app calls Claude AI directly from your browser. You need a free Anthropic API key. Your key is stored only in your browser's localStorage — never sent anywhere except Anthropic.</p>
+      <p style="margin-top:8px">Get your free key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> → API Keys → Create Key</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><i class="ti ti-key"></i> Anthropic API Key</p>
+      <label>Paste your API key</label>
+      <input type="password" id="apikey" placeholder="sk-ant-api03-..."/>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="saveApiKey()"><i class="ti ti-device-floppy"></i> Save Key</button>
+        <button class="btn btn-secondary" onclick="clearApiKey()">Remove Key</button>
+      </div>
+      <div class="saved-ok" id="key-ok"><i class="ti ti-check"></i> API key saved!</div>
+      <p style="font-size:12px;color:#888;margin-top:12px"><i class="ti ti-shield-lock" style="font-size:13px;margin-right:4px"></i>Stored locally in your browser only.</p>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="tab-history" class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <p style="font-size:15px;font-weight:600">Previous resumes</p>
+      <button class="btn btn-secondary" style="padding:6px 12px;font-size:12px" onclick="clearHistory()">Clear all</button>
+    </div>
+    <div id="history-list"></div>
+  </div>
+
+  <!-- GUIDE -->
+  <div id="tab-guide" class="panel">
+    <div class="card">
+      <p class="card-title"><i class="ti ti-list-check"></i> How to use this app</p>
+      <div class="tip-item"><div class="tip-num">1</div><div class="tip-text"><p>Add your API key</p><span>Go to API Key tab. Get a free key from console.anthropic.com.</span></div></div>
+      <div class="tip-item"><div class="tip-num">2</div><div class="tip-text"><p>Save your base resume</p><span>Go to "My Resume" → "Load My Resume" → Save. Done once, used forever.</span></div></div>
+      <div class="tip-item"><div class="tip-num">3</div><div class="tip-text"><p>Paste the full job description</p><span>The more complete the JD, the better the ATS keyword matching.</span></div></div>
+      <div class="tip-item"><div class="tip-num">4</div><div class="tip-text"><p>Generate & download</p><span>Click Generate → then Download HTML or Print → Save as PDF.</span></div></div>
+      <div class="tip-item"><div class="tip-num">5</div><div class="tip-text"><p>Verify your ATS score</p><span>Use jobscan.co to check keyword match % before submitting.</span></div></div>
+    </div>
+    <div class="card">
+      <p class="card-title"><i class="ti ti-checkbox"></i> ATS Keyword Checklist</p>
+      <div class="divider"></div>
+      <div class="checklist-item"><i class="ti ti-circle-check-filled"></i> Mirror the exact job title from the JD</div>
+      <div class="checklist-item"><i class="ti ti-circle-check-filled"></i> Include all tool names (SUM, SPAM/SAINT, HANA Studio...)</div>
+      <div class="checklist-item"><i class="ti ti-circle-check-filled"></i> Use exact module names (S/4HANA not S4HANA)</div>
+      <div class="checklist-item"><i class="ti ti-circle-check-filled"></i> Quantify achievements (50+ systems, 160 min/day saved)</div>
+      <div class="checklist-item"><i class="ti ti-circle-check-filled"></i> Add cloud keywords if JD mentions (AWS, Azure, BTP)</div>
+      <div class="checklist-item"><i class="ti ti-circle-check-filled"></i> Verify at jobscan.co before submitting</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DB='resumeTailorV2';
+function load(){try{return JSON.parse(localStorage.getItem(DB))||{};}catch(e){return {};}}
+function save(d){localStorage.setItem(DB,JSON.stringify({...load(),...d}));}
+
+function switchTab(t,el){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-'+t).classList.add('active');
+  if(t==='history') renderHistory();
+  if(t==='base') populateResumeFields();
+  if(t==='settings'){const k=load().apikey||'';if(k)document.getElementById('apikey').value=k;}
+}
+function switchTabByName(t){
+  const tabs=document.querySelectorAll('.tab');
+  const names=['generate','base','settings','history','guide'];
+  const idx=names.indexOf(t);
+  if(idx>=0) switchTab(t,tabs[idx]);
+}
+
+function populateResumeFields(){
+  const d=load();
+  ['name','phone','email','location','linkedin','summary','experience','skills','education','awards'].forEach(f=>{
+    const el=document.getElementById(f);
+    if(el&&d[f]) el.value=d[f];
+  });
+}
+
+function saveResume(){
+  const d={};
+  ['name','phone','email','location','linkedin','summary','experience','skills','education','awards'].forEach(f=>{
+    const el=document.getElementById(f);
+    if(el) d[f]=el.value;
+  });
+  save(d);
+  const ok=document.getElementById('saved-ok');
+  ok.style.display='block';
+  setTimeout(()=>ok.style.display='none',2500);
+}
+
+function clearResume(){
+  ['name','phone','email','location','linkedin','summary','experience','skills','education','awards'].forEach(f=>{
+    const el=document.getElementById(f);if(el)el.value='';
+  });
+}
+
+function saveApiKey(){
+  const k=document.getElementById('apikey').value.trim();
+  if(!k){alert('Please enter your API key.');return;}
+  save({apikey:k});
+  const ok=document.getElementById('key-ok');
+  ok.style.display='block';setTimeout(()=>ok.style.display='none',2500);
+}
+function clearApiKey(){
+  document.getElementById('apikey').value='';
+  const d=load();delete d.apikey;localStorage.setItem(DB,JSON.stringify(d));
+}
+
+function loadDefault(){
+  document.getElementById('name').value='Pravalika Vainala';
+  document.getElementById('phone').value='+91 7093550463';
+  document.getElementById('email').value='Pravalika.vainala9@gmail.com';
+  document.getElementById('location').value='Hyderabad, India – 500052';
+  document.getElementById('linkedin').value='linkedin.com/in/pravalikavainala-9b02996b';
+  document.getElementById('summary').value='SAP BASIS Consultant with 3.1+ years of experience managing SAP landscapes including ECC, S/4HANA, BW, BO, BODS, HANA DB, and Solution Manager. Expert in kernel upgrades, SPAM/SAINT, SUM Tool, transport management (TMS/STMS), HANA administration (Studio, Cockpit, HDBlcm), performance tuning, and 24x7 incident management (P1–P4). Automated workflows with Power Automate saving ~160 min/day. Built Power BI and ServiceNow dashboards.';
+  document.getElementById('experience').value=`Systems Administrator (L2) & SAP BASIS Admin | Walmart Global Tech India – Massmart Project | Aug 2023 – Present
+- 24x7 SAP administration: ECC, BW, BO, ABAP/JAVA dual stack, S/4HANA, Solution Manager
+- Kernel and component upgrades using SUM Tool; ST-PI/ST-API via SPAM/SAINT
+- SAP Host Agent upgrades, SSL certificate and license management
+- Transport management DEV→QA→PROD via TMS/STMS; resolved transport errors
+- BO, Lumira, Solution Manager upgrades; OSS Notes from monthly SAP Security mandates
+- Client copies, logon group setup, operation mode config, spool/printer admin
+- ABAP dump analysis, EWA reports, job scheduling, filesystem monitoring, backup scheduling
+- Handled 80+ incidents, 300+ service tasks, 150+ transport change requests via ServiceNow
+- Patching across 50+ systems (Bravo Award Sept 2024)
+- HANA DB: MDC & Non-MDC, HANA Studio & Cockpit, HDBlcm upgrades, backup/recovery, parameter tuning, alert analysis
+- Power Automate workflows saving ~160 minutes/day
+- Power BI dashboards for SolMan alerts; ServiceNow dashboards for ITSM optimization
+
+SAP Consultant | Singareni Collieries Company Limited (SCCL) | Jul 2019 – Mar 2020
+- Daily SAP health checks and job monitoring
+- Transport requests and basic user management
+- Routine Basis administration and alert analysis`;
+  document.getElementById('skills').value=`SAP Modules: ECC 6.0, S/4HANA, BW, BO, BODS, Solution Manager (CHARM, EWA)
+Databases: SAP HANA, Oracle (basic), DB2
+OS: SUSE Linux, AIX, Windows
+Tools: HANA Studio, HANA Cockpit, SUM, SWPM, SPAM/SAINT, SolMan, LAMA
+Automation: Power Automate, Power BI, ServiceNow Dashboards`;
+  document.getElementById('education').value='B.E. Civil Engineering | Guru Nanak Institutions | 2018';
+  document.getElementById('awards').value='Bravo Award – September 2024 (patching 50+ systems, critical incident ownership)\nRecognized: Collaborator, Fire Fighter, Inspirer, Community Builder, Learning Champion\nPower Automate: saved ~160 minutes/day operational effort';
+}
+
+/* ── BUILD RESUME HTML FROM JSON ── */
+function buildResumeHTML(data, contactData){
+  const {name, phone, email, location, linkedin} = contactData;
+  const {jobTitle, summary, skills, experience, education, certifications, achievements, atsScore, atsKeywords} = data;
+
+  function skillRows(skillsArr){
+    return skillsArr.map(s=>`
+      <tr>
+        <td class="rv-skills-label">${esc(s.label)}</td>
+        <td class="rv-skills-val">${esc(s.value)}</td>
+      </tr>`).join('');
+  }
+
+  function expBlocks(expArr){
+    return expArr.map(e=>`
+      <div class="rv-job-header">
+        <span class="rv-job-title">${esc(e.title)}</span>
+        <span class="rv-job-dates">${esc(e.dates)}</span>
+      </div>
+      <div class="rv-job-company">${esc(e.company)}</div>
+      <ul class="rv-bullets">
+        ${e.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}
+      </ul>`).join('');
+  }
+
+  const achHTML = achievements && achievements.length
+    ? `<ul class="rv-ach-bullets">${achievements.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`
+    : '';
+
+  const certHTML = certifications && certifications.length
+    ? `<ul class="rv-ach-bullets">${certifications.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`
+    : '';
+
+  return `
+  <div class="rv-header">
+    <div class="rv-header-left">
+      <div class="rv-name">${esc(name||'')}</div>
+      <div class="rv-role">${esc(jobTitle||'')}</div>
+    </div>
+    <div class="rv-header-right">
+      <div class="rv-contact-item">📞 ${esc(phone||'')}</div>
+      <div class="rv-contact-item">✉ ${esc(email||'')}</div>
+      <div class="rv-contact-item">📍 ${esc(location||'')}</div>
+      <div class="rv-contact-item">🔗 ${esc(linkedin||'')}</div>
+    </div>
+  </div>
+  <div class="rv-body">
+    <div class="rv-section-title">Professional Summary</div>
+    <p class="rv-summary">${esc(summary||'')}</p>
+
+    <div class="rv-section-title">Core Competencies &amp; Technical Skills</div>
+    <table class="rv-skills-table">${skillRows(skills||[])}</table>
+
+    <div class="rv-section-title">Professional Experience</div>
+    ${expBlocks(experience||[])}
+
+    ${education && education.length ? `
+    <div class="rv-section-title">Education</div>
+    ${education.map(e=>`
+      <div class="rv-edu-row">
+        <span class="rv-edu-deg">${esc(e.degree)}</span>
+        <span class="rv-edu-year">${esc(e.year)}</span>
+      </div>
+      <div class="rv-edu-inst">${esc(e.institution)}</div>`).join('')}` : ''}
+
+    ${certHTML ? `<div class="rv-section-title">Certifications &amp; Professional Development</div>${certHTML}` : ''}
+
+    ${achHTML ? `<div class="rv-section-title">Key Achievements</div>${achHTML}` : ''}
+  </div>`;
+}
+
+function esc(s){
+  return String(s||'')
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+let lastPlainText = '';
+let lastResumeData = null;
+let lastContact = null;
+
+async function generate(){
+  const apikey=load().apikey;
+  if(!apikey){alert('Please add your Anthropic API key in the "API Key" tab first.');switchTabByName('settings');return;}
+  const company=document.getElementById('company').value.trim();
+  const jobtitle=document.getElementById('jobtitle').value.trim();
+  const jd=document.getElementById('jd').value.trim();
+  const updates=document.getElementById('updates').value.trim();
+  if(!jd){alert('Please paste the job description first.');return;}
+
+  const d=load();
+  const contact={name:d.name||'Candidate',phone:d.phone||'',email:d.email||'',location:d.location||'',linkedin:d.linkedin||''};
+  const resumeText=`Summary: ${d.summary||''}\nExperience: ${d.experience||''}\nSkills: ${d.skills||''}\nEducation: ${d.education||''}\nAchievements: ${d.awards||''}`;
+
+  const btn=document.getElementById('genBtn');
+  btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span> Generating...';
+
+  const wrap=document.getElementById('resume-preview-wrap');
+  wrap.style.display='block';
+  document.getElementById('resume-card').innerHTML=`<div style="padding:3rem;text-align:center;color:#666;font-size:14px"><div style="font-size:28px;margin-bottom:12px">⏳</div>Analyzing job description and tailoring your resume...</div>`;
+  document.getElementById('score-display').textContent='';
+
+  const prompt=`You are an expert ATS resume writer. Analyze the job description and candidate resume, then return ONLY a valid JSON object (no markdown, no explanation, just raw JSON).
+
+CANDIDATE:
+Name: ${contact.name}
+${resumeText}
+
+JOB:
+Company: ${company||'Not specified'}
+Title: ${jobtitle||'Not specified'}
+Description: ${jd}
+
+UPDATES: ${updates||'None'}
+
+Return this exact JSON structure:
+{
+  "atsScore": 88,
+  "atsKeywords": ["keyword1","keyword2","keyword3","keyword4","keyword5"],
+  "jobTitle": "exact job title mirroring JD",
+  "summary": "3-4 sentence professional summary using exact job title, mirroring JD keywords",
+  "skills": [
+    {"label":"SAP Modules","value":"ECC 6.0, S/4HANA, BW, BO, BODS, Solution Manager"},
+    {"label":"SAP BASIS Admin","value":"Kernel upgrades, SUM Tool, SPAM/SAINT, SWPM, transport management"},
+    {"label":"HANA Database","value":"HANA Studio, HANA Cockpit, HDBlcm, MDC/Non-MDC, backup/recovery"},
+    {"label":"Performance Tuning","value":"System logs, ABAP dump analysis, EWA reports, job scheduling"},
+    {"label":"OS & Infrastructure","value":"SUSE Linux, AIX, Windows Server, filesystem monitoring"},
+    {"label":"Databases","value":"SAP HANA, Oracle (basic), DB2"},
+    {"label":"Tools","value":"HANA Studio, HANA Cockpit, SUM, SWPM, SPAM/SAINT, SolMan, LAMA"},
+    {"label":"Automation & BI","value":"Microsoft Power Automate, Power BI, ServiceNow Dashboards"},
+    {"label":"Cloud & BTP","value":"SAP BTP awareness, AWS/Azure exposure (learning)"}
+  ],
+  "experience": [
+    {
+      "title": "Systems Administrator (L2) & SAP BASIS Consultant",
+      "company": "Walmart Global Tech India – Massmart Project, South Africa | Chennai, India",
+      "dates": "Aug 2023 – Present",
+      "bullets": [
+        "Administer complex SAP landscapes 24x7 including ECC, S/4HANA, BW, BO, ABAP/JAVA dual stack, Solution Manager",
+        "Perform kernel and component upgrades using SUM Tool; ST-PI/ST-API updates via SPAM/SAINT",
+        "Manage SAP Host Agent upgrades, SSL certificate renewal, license management, and SAP parameter configuration",
+        "Administer TMS/STMS transport management across DEV→QA→PROD lifecycle; resolve transport errors",
+        "Execute HANA DB upgrades (HDBlcm), HANA Cockpit upgrades; administer MDC & Non-MDC environments",
+        "Perform HANA DB monitoring, alert analysis, backup/recovery, parameter tuning via HANA Studio",
+        "Handle 80+ P1–P4 incidents, 300+ service tasks, 150+ transport change requests via ServiceNow; consistently met SLA",
+        "Delivered patching activities across 50+ systems across all banners (Bravo Award, Sep 2024)",
+        "Automated recurring administrative tasks via Power Automate, saving ~160 minutes/day",
+        "Built Power BI dashboards for SolMan alerts and ServiceNow ITSM dashboards for operational visibility"
+      ]
+    },
+    {
+      "title": "SAP Basis Consultant",
+      "company": "Singareni Collieries Company Limited (SCCL) | Hyderabad, India",
+      "dates": "Jul 2019 – Mar 2020",
+      "bullets": [
+        "Performed daily SAP system health checks, job monitoring, and proactive alert analysis",
+        "Managed transport requests, basic user administration, and routine BASIS operations",
+        "Assisted with system performance checks and ABAP dump investigation"
+      ]
+    }
+  ],
+  "education": [
+    {"degree":"Bachelor of Engineering – Civil Engineering","institution":"Guru Nanak Institutions, Hyderabad","year":"2018"}
+  ],
+  "certifications": [
+    "SAP Technology Associate – SAP Basis Administration (in progress)",
+    "SAP HANA Cloud – Foundational knowledge; pursuing formal certification",
+    "Microsoft Power Automate – Hands-on implementation experience"
+  ],
+  "achievements": [
+    "Bravo Award (Sep 2024) – Recognized for patching 50+ SAP systems and exceptional ownership during critical incidents",
+    "Saved ~160 minutes/day through Power Automate workflow automation, significantly reducing manual operational effort",
+    "Built Power BI and ServiceNow dashboards improving alert monitoring and reducing MTTR on incidents",
+    "Managed 80+ incidents, 300+ service tasks, 150+ transport requests with consistent SLA adherence",
+    "Recognized for: Collaborator | Fire Fighter | Inspirer | Community Builder | Learning Champion | Connector | Supporter"
+  ]
+}
+
+IMPORTANT INSTRUCTIONS:
+- Adjust skill labels and values to mirror keywords from the job description
+- Reorder and add bullets that match the JD requirements closely
+- Keep atsScore realistic (70-95) based on actual keyword match
+- Return ONLY valid JSON, no markdown code fences, no explanation`;
+
+  try{
+    const response=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':apikey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-opus-4-5',max_tokens:2500,messages:[{role:'user',content:prompt}]})
+    });
+    const resp=await response.json();
+    if(resp.error) throw new Error(resp.error.message);
+
+    let raw=resp.content?.map(b=>b.text||'').join('')||'{}';
+    raw=raw.replace(/```json|```/g,'').trim();
+    const data=JSON.parse(raw);
+
+    lastResumeData=data;
+    lastContact=contact;
+
+    const score=data.atsScore||'';
+    const scoreEl=document.getElementById('score-display');
+    scoreEl.textContent=score ? `~${score}% ATS Match` : 'ATS Optimized';
+    scoreEl.className='score-badge '+(score>=85?'badge-green':score>=70?'badge-blue':'badge-amber');
+
+    document.getElementById('resume-card').innerHTML=buildResumeHTML(data,contact);
+
+    // build plain text for copy
+    lastPlainText=buildPlainText(data,contact);
+
+    // save to history
+    const history=load().history||[];
+    history.unshift({id:Date.now(),company:company||'Company',title:jobtitle||'Role',date:new Date().toLocaleDateString('en-IN'),score:`~${score}%`,data,contact});
+    save({history:history.slice(0,15)});
+
+  }catch(e){
+    document.getElementById('resume-card').innerHTML=`<div style="padding:2rem;color:#c0392b;font-size:14px"><strong>Error:</strong> ${esc(e.message)}<br><br><span style="color:#666;font-size:13px">Check your API key in the Settings tab. If the key is correct, try again.</span></div>`;
+  }
+  btn.disabled=false;
+  btn.innerHTML='<i class="ti ti-wand"></i> Generate Tailored Resume';
+}
+
+function buildPlainText(data,contact){
+  const lines=[];
+  lines.push(contact.name||'');
+  lines.push(data.jobTitle||'');
+  lines.push(`${contact.phone} | ${contact.email} | ${contact.location} | ${contact.linkedin}`);
+  lines.push('');
+  lines.push('PROFESSIONAL SUMMARY');
+  lines.push(data.summary||'');
+  lines.push('');
+  lines.push('CORE COMPETENCIES & TECHNICAL SKILLS');
+  (data.skills||[]).forEach(s=>lines.push(`${s.label}: ${s.value}`));
+  lines.push('');
+  lines.push('PROFESSIONAL EXPERIENCE');
+  (data.experience||[]).forEach(e=>{
+    lines.push(`${e.title} | ${e.company} | ${e.dates}`);
+    e.bullets.forEach(b=>lines.push(`• ${b}`));
+    lines.push('');
+  });
+  lines.push('EDUCATION');
+  (data.education||[]).forEach(e=>lines.push(`${e.degree} | ${e.institution} | ${e.year}`));
+  lines.push('');
+  lines.push('KEY ACHIEVEMENTS');
+  (data.achievements||[]).forEach(a=>lines.push(`• ${a}`));
+  return lines.join('\n');
+}
+
+function copyPlainText(){
+  if(!lastPlainText){alert('Generate a resume first.');return;}
+  navigator.clipboard.writeText(lastPlainText).then(()=>alert('Plain text copied to clipboard!'));
+}
+
+function downloadHTML(){
+  if(!lastResumeData||!lastContact){alert('Generate a resume first.');return;}
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>Resume – ${esc(lastContact.name)}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f5f3}
+#page{max-width:820px;margin:30px auto;background:#fff;border:1px solid #ddd}
+.rv-header{display:grid;grid-template-columns:1fr 220px}
+.rv-header-left{padding:22px 20px 18px 22px}
+.rv-name{font-size:22pt;font-weight:700;color:#1F4E79;line-height:1.1;margin-bottom:4px}
+.rv-role{font-size:11pt;font-weight:600;color:#444}
+.rv-header-right{background:#D6E4F0;padding:16px 14px 16px 16px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.rv-contact-item{font-size:9pt;color:#1a1a1a;line-height:1.3}
+.rv-body{padding:6px 22px 20px 22px}
+.rv-section-title{font-size:9.5pt;font-weight:700;color:#1F4E79;letter-spacing:0.08em;text-transform:uppercase;margin-top:14px;margin-bottom:4px;padding-bottom:3px;border-bottom:1.5px solid #1F4E79}
+.rv-summary{font-size:9.5pt;color:#111;line-height:1.55}
+.rv-skills-table{width:100%;border-collapse:collapse;margin-top:4px}
+.rv-skills-table td{font-size:9pt;padding:2px 0;vertical-align:top}
+.rv-skills-label{font-weight:700;color:#1F4E79;width:140px;padding-right:10px;white-space:nowrap}
+.rv-skills-val{color:#111}
+.rv-job-header{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;margin-bottom:1px}
+.rv-job-title{font-size:10.5pt;font-weight:700;color:#1F4E79}
+.rv-job-dates{font-size:9pt;color:#555;font-style:italic}
+.rv-job-company{font-size:9pt;color:#555;font-style:italic;margin-bottom:4px}
+.rv-bullets{margin:0;padding-left:16px;list-style:disc}
+.rv-bullets li{font-size:9pt;color:#111;margin-bottom:2px;line-height:1.45}
+.rv-edu-row{display:flex;justify-content:space-between;margin-top:6px}
+.rv-edu-deg{font-size:9.5pt;font-weight:700;color:#111}
+.rv-edu-year{font-size:9pt;color:#555;font-style:italic}
+.rv-edu-inst{font-size:9pt;color:#555}
+.rv-ach-bullets{margin:0;padding-left:16px;list-style:disc;margin-top:4px}
+.rv-ach-bullets li{font-size:9pt;color:#111;margin-bottom:3px;line-height:1.45}
+@media print{body{background:#fff}#page{margin:0;border:none}}
+</style></head><body>
+<div id="page">${buildResumeHTML(lastResumeData,lastContact)}</div>
+</body></html>`;
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`Resume_${(lastContact.name||'resume').replace(/\s+/g,'_')}.html`;
+  a.click();
+}
+
+function renderHistory(){
+  const h=load().history||[];
+  const el=document.getElementById('history-list');
+  if(!h.length){el.innerHTML='<div class="empty"><i class="ti ti-history"></i>No resumes generated yet.</div>';return;}
+  el.innerHTML=h.map(item=>`
+    <div class="history-item" onclick="showHistory(${item.id})">
+      <div>
+        <div class="history-title">${esc(item.company)} — ${esc(item.title)}</div>
+        <div class="history-date">${item.date}</div>
+      </div>
+      <span class="badge badge-green" style="font-size:11px">${item.score} ATS</span>
+    </div>`).join('');
+}
+
+function showHistory(id){
+  const h=(load().history||[]).find(x=>x.id===id);
+  if(!h||!h.data) return;
+  lastResumeData=h.data;lastContact=h.contact;
+  const wrap=document.getElementById('resume-preview-wrap');
+  wrap.style.display='block';
+  document.getElementById('resume-card').innerHTML=buildResumeHTML(h.data,h.contact);
+  const scoreEl=document.getElementById('score-display');
+  scoreEl.textContent=`${h.score} ATS Match`;scoreEl.className='score-badge badge-green';
+  lastPlainText=buildPlainText(h.data,h.contact);
+  switchTabByName('generate');
+  wrap.scrollIntoView({behavior:'smooth'});
+}
+
+function clearHistory(){
+  if(confirm('Delete all saved resumes?')){save({history:[]});renderHistory();}
+}
+
+populateResumeFields();
+</script>
+</body>
+</html>
